@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Milk Record</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAkklEQVR4nGMUVZBgoCVgoqnpoxaMWoAVHGnRpKEFpJpOsgVkWEOCBWQ4nzQLyLOMWAvIcz4JFpBtJVEWkO18oizAYzoxFhOwAG6EUtgm8uzAZwGa6eTZMTjKonur/OAkTSwg23QSLCAb4LPApuY6MUbgV0bABwTtIKiAcBDhMYIYLxIVB1gNIjIAGUdbdqMWUAwAkp4qfzbvcb0AAAAASUVORK5CYII=">
+<link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAEEUlEQVR4nO3dMZIbZRCG4THFFVzl0EXGHTgDIach5DSEPgN3IOMsBEMJWV6txvo0M3///TyZy0lP9auWvLu2P3z8/GmBZ/1w9gDUJiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIioAf++uPns0cYmoDes9ajoXcIiIiA7ro+PI7QPQIiIqC3fXtyHKE3CYiIgN5w79g4Qt8SEBEB3Xr/zDhCNwREREBf2XJgHKFrAiIioP9tPy2O0IWA/qOJ5wjoSYJbCWhZ1BAQ0PNktwho0UFGQBHxdQ9IAaHuAeWaJ9g6oFftvnNDrQMi1zeg156Ntkeob0C8RNOA9jgYPY9Qx4B6bnonHQPaT8M02wXUcMe7ahfQ3roF2iugbts9QK+AjtEq00YBtdrrYRoFdKQ+sXYJqM9GD9YloOM1SbZFQE12eYr5Azqxng7hTh7Q6Ss8fYC9zRzQIMsbZIydfPj4+dPZM7zemDv75fe/zx7h9Sa8QGPWsww8WGK2gAZf0uDjPWGqgEqsp8SQ200VEMebJ6BCr+xCoz40SUDlVlJu4HtmCKjoMoqOfWOGgDhR+YBKv45LD7+qHdAEC6j+CD+ePcBxfvrty/Uv//nz17MmmUnh74Vtf+3epHNtkIzqfpus9lvYFu/U8/B3eWjygLb0oaFE1YC2vH9tL+P0hup+lK4aEIOYNqDvPSqnH6GiSgZU9+C/o+hDlQyIcQiIiICI1Ato42eF7/0S8whfkq74MaheQAxl5oC2H5URzk9RMwe0bCtDPYnJA1oe9aGeUIufB1or8fNAe2gR0Eoxe5j/LYxdCYiIgIgIiIiAiNQLqO5fYHio4qPVC4ihCIiIgIiUDKjiZ4WHij5UyYAYh4CIVA2o6MG/p+7jVA2IQQiISOGA6p79G6UfpHBAjKB2QKVfu6vqj1A7oKX4AkoPvyofEOeaIaCir+OiY9+YIaCl4DLKDXzPJAEtpVZSaNSH5gmIU0wVUIlXdokht5sqoGX49Qw+3hNmC2gZeEnDDpYo/H9lPDTOP/g1ZTqrCS/QxSBrG2SMncwc0DLA8k4fYG8zv4VdO/7tbPp0VpNfoIuD19mknqXPBbrY+xT1SWfVLqCL15bUrZuLvgFdJCW17eZCQF/ZEpNorgmISJc/hbETAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREJF/AfZz0fERkqCkAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAD0klEQVR4nO3cMXITQRCF4THFFVzlkCLjDpyBkNMQchpCzsAdyDgLwVBCCD/trHZ2Zl73/4Uugpb735YRlJ+e370U4DVvZg+AdREHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOL4x4+vH2aPsBDi+KuWQR8XxAGJOP64Phgcj4o4IBFHKa+dCo5HIQ7cQRzySHA8iANS9jjun4fkxyN7HLgjdRwthyHz8cgbR+atN8obR7u0GSWNI+2+d0kax145Y8oYR85NPyBjHI9JmFS6OBLu+GHp4jgiW1i54ji+3VR95IoDuySKo9dDn+d4JIoDe2WJo+/jnuR4pIgjyS67SxHHGTIEFz+ODFs8Sfw4zhM+u+BxhN/fqYLHcbbY8UWOI/bmBogcxxiBEwwbR+CdDRM2jpGihhgzjqjbGixgHFPKCJljtDgmLileH0/P715mz9DHOrv5+OXn7BH6CHI51imjLDbMERHiWHAZC470APs4ll3DsoO1845j8QUsPt4m7zhwKuM4LJ5LiyEV1ziMvulGo96wjMPu2203cGUZB8bw+4S0/Sl8//n7zVd+ffvUe5wd7D45DXs5/i9DfRGK2eVoORstBcw6IV7HI+zlwHFOcfQ6G+1/rDuvv7Y4xbFp18r5+WNTqDjQl00cXgf5DqMXYhMHxiMOSMQBySOOxvfpXR9tTfwo3eXHDo842jWufO4/sriIFgc6ejt7gP7qVVCfcXEz2oW9HK9GQBm7BLwcF6RwUNjLgeOIAxJxQCIOSMQBiTggecTh9f9yN7m8HI84MAVxQCIOSDZxuLxPbzJ6ITZxYDzigOQUh9FBVrxeglMcGMwsDq8n74bd8GZxYCS/OOyev8pxbL84MIxlHHZPod3AlWUcxerbbTTqDdc4isk33WJIxTgOnM07jsWfy8XH2+QdR1l4AcsO1s4+jrLkGhYc6QER4iiLLWOpYY4w+w3Gm+b+XpQwWVRBLsfFxPUEK6PEi6NMWlK8Mkq8t5VrY95iQmZRRY6jOi+RwFlU8eOo+iYSPosqSxwXRypJ0sRFujiutYSSLYhrqePAfQH/KoteiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDkjEAYk4IBEHJOKARByQiAMScUAiDki/AeBNw1/Ql4qzAAAAAElFTkSuQmCC">
+<meta name="theme-color" content="#152018">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Milk Record">
+<meta name="mobile-web-app-capable" content="yes">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+
+:root{
+  --bg:#F1F0E2;
+  --bg-raised:#FBFAF3;
+  --ink:#1C2620;
+  --ink-soft:#5B6A5D;
+  --green:#24402C;
+  --green-deep:#152018;
+  --gold:#D9A441;
+  --gold-soft:#F0DBA8;
+  --clay:#8B5E3C;
+  --line:#D9D5C2;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  padding-bottom:40px;
+}
+.wrap{max-width:520px; margin:0 auto; padding:20px 16px 8px;}
+
+/* Header */
+header{margin-bottom:18px;}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin-bottom:2px;
+}
+h1{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:30px;
+  margin:0 0 14px 0;
+  color:var(--green-deep);
+  letter-spacing:-0.01em;
+}
+.datebar{
+  display:flex; align-items:center; gap:8px;
+  background:var(--bg-raised);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:8px 10px;
+}
+.datebar button{
+  background:var(--green);
+  color:var(--bg-raised);
+  border:none;
+  width:34px; height:34px;
+  border-radius:9px;
+  font-size:16px;
+  cursor:pointer;
+}
+.datebar input[type=date]{
+  flex:1;
+  border:none;
+  background:transparent;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:15px;
+  font-weight:600;
+  color:var(--green-deep);
+  padding:6px 4px;
+}
+
+/* Total gauge - signature element: a graduated tally scale */
+.gauge{
+  margin:18px 0 22px;
+  background:var(--green-deep);
+  border-radius:18px;
+  padding:18px 18px 14px;
+  color:var(--bg-raised);
+  position:relative;
+  overflow:hidden;
+}
+.gauge-label{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--gold-soft);
+  margin-bottom:4px;
+}
+.gauge-total{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:44px;
+  line-height:1;
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+}
+.gauge-total span.unit{
+  font-family:'Inter',sans-serif;
+  font-size:16px;
+  font-weight:500;
+  color:var(--gold-soft);
+}
+.gauge-ticks{
+  display:flex;
+  gap:3px;
+  margin-top:14px;
+  height:20px;
+  align-items:flex-end;
+}
+.tick{
+  flex:1;
+  background:rgba(255,255,255,0.14);
+  border-radius:2px;
+  min-height:4px;
+}
+.tick.filled{background:var(--gold);}
+.gauge-sessions{
+  display:flex;
+  gap:14px;
+  margin-top:12px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  color:rgba(255,255,255,0.65);
+}
+.gauge-sessions b{color:var(--bg-raised); font-weight:600;}
+.gauge-sessions .done{color:var(--gold);}
+
+/* Session cards */
+/* Session tabs (one session shown at a time) */
+.session-tabs{
+  display:flex;
+  gap:6px;
+  margin-bottom:14px;
+}
+.session-tab{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  background:var(--bg-raised);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:10px 4px;
+  cursor:pointer;
+  font-family:'IBM Plex Mono',monospace;
+}
+.session-tab .tab-label{
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink-soft);
+  text-transform:uppercase;
+  letter-spacing:.03em;
+}
+.session-tab .tab-dot{
+  width:7px; height:7px; border-radius:50%;
+  background:var(--line);
+}
+.session-tab.recorded .tab-dot{background:var(--green);}
+.session-tab.active{
+  background:var(--green-deep);
+  border-color:var(--green-deep);
+}
+.session-tab.active .tab-label{color:var(--bg-raised);}
+.session-tab.active .tab-dot{background:var(--gold);}
+
+.session{
+  margin-bottom:18px;
+  background:var(--bg-raised);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:12px 12px 14px;
+}
+.session-head{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-bottom:10px;
+  padding-left:2px;
+}
+.session-dot{
+  width:8px;height:8px;border-radius:50%;
+}
+.session-title{
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:17px;
+  color:var(--green-deep);
+}
+.session-sub{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  color:var(--ink-soft);
+  margin-left:auto;
+}
+.session-sub.recorded{color:var(--green); font-weight:600;}
+
+.cow-row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:10px 12px;
+  margin-bottom:8px;
+}
+.cow-name{
+  flex:1;
+  font-weight:600;
+  font-size:15px;
+  color:var(--green-deep);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.cow-input-group{
+  display:flex;
+  align-items:center;
+  gap:0;
+  background:var(--bg-raised);
+  border-radius:9px;
+  overflow:hidden;
+  border:1px solid var(--line);
+}
+.cow-input-group button{
+  width:32px; height:34px;
+  border:none;
+  background:transparent;
+  color:var(--green);
+  font-size:17px;
+  font-weight:600;
+  cursor:pointer;
+}
+.cow-input-group input{
+  width:52px;
+  text-align:center;
+  border:none;
+  background:transparent;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:15px;
+  font-weight:600;
+  color:var(--ink);
+  padding:6px 0;
+}
+.cow-input-group input:focus{outline:none;}
+
+.session-save-row{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  margin-top:4px;
+}
+.session-status{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  color:var(--green);
+  min-height:14px;
+}
+.session-save-btn{
+  background:var(--green);
+  color:var(--bg-raised);
+  border:none;
+  border-radius:10px;
+  padding:9px 16px;
+  font-family:'IBM Plex Mono',monospace;
+  font-weight:600;
+  font-size:12px;
+  letter-spacing:.03em;
+  cursor:pointer;
+}
+
+/* Collapsible sections (manage cows / export) */
+.section-block{
+  margin-top:22px;
+  border-top:1px dashed var(--line);
+  padding-top:14px;
+}
+.section-toggle{
+  width:100%;
+  background:none;
+  border:none;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  padding:6px 0;
+  cursor:pointer;
+  text-align:left;
+}
+.section-body{display:none; margin-top:10px;}
+.section-body.open{display:block;}
+
+.add-cow-row{
+  display:flex;
+  gap:8px;
+  margin-bottom:10px;
+}
+.add-cow-row input{
+  flex:1;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:9px 12px;
+  font-family:'Inter',sans-serif;
+  font-size:14px;
+  background:var(--bg-raised);
+}
+.add-cow-row button{
+  background:var(--green);
+  color:var(--bg-raised);
+  border:none;
+  border-radius:10px;
+  padding:0 16px;
+  font-weight:600;
+  font-size:14px;
+  cursor:pointer;
+}
+.cow-manage-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 0;
+  border-bottom:1px solid var(--line);
+}
+.cow-manage-item span{flex:1; font-size:14px; font-weight:500;}
+.cow-manage-item.archived span{color:var(--ink-soft); font-style:italic;}
+.archived-header{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin-top:14px;
+  padding-top:10px;
+  border-top:1px dashed var(--line);
+}
+
+/* Backup reminder banner */
+.reminder-banner{
+  display:none;
+  background:var(--gold-soft);
+  border:1px solid var(--gold);
+  border-radius:14px;
+  padding:12px 14px;
+  margin-bottom:16px;
+}
+.reminder-banner.show{display:block;}
+.reminder-text{
+  font-size:13px;
+  color:var(--green-deep);
+  margin-bottom:10px;
+  line-height:1.4;
+}
+.reminder-actions{display:flex; gap:8px;}
+.reminder-actions button{
+  border:none;
+  border-radius:9px;
+  padding:8px 14px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  font-weight:600;
+  cursor:pointer;
+}
+#reminderBackupBtn{background:var(--green-deep); color:var(--bg-raised);}
+#reminderDismissBtn{background:transparent; color:var(--green-deep); border:1px solid var(--green-deep) !important;}
+
+/* Backup & Restore section */
+.backup-blurb{
+  font-size:13px;
+  color:var(--ink-soft);
+  line-height:1.5;
+  margin:0 0 12px;
+}
+.backup-last{
+  text-align:center;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  color:var(--ink-soft);
+  margin-top:8px;
+}
+.backup-divider{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin:20px 0 10px;
+  padding-top:16px;
+  border-top:1px dashed var(--line);
+}
+.restore-file-input{
+  width:100%;
+  font-size:13px;
+  color:var(--ink-soft);
+  padding:8px 0;
+}
+.cow-manage-item input.rename-input{
+  flex:1;
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:6px 8px;
+  font-size:14px;
+  font-family:'Inter',sans-serif;
+  background:var(--bg-raised);
+}
+.btn-outline{
+  background:none;
+  border:1px solid var(--clay);
+  color:var(--clay);
+  border-radius:8px;
+  font-size:11px;
+  padding:5px 9px;
+  cursor:pointer;
+  font-family:'IBM Plex Mono',monospace;
+  white-space:nowrap;
+}
+.btn-outline.green{border-color:var(--green); color:var(--green);}
+
+/* Trend section */
+.trend-header{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  margin-bottom:8px;
+}
+.trend-header h2{margin:0;}
+.trend-badge{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  font-weight:600;
+  padding:4px 10px;
+  border-radius:20px;
+  background:var(--gold-soft);
+  color:var(--green-deep);
+}
+.trend-badge.down{background:#EAD9C9; color:var(--clay);}
+canvas#trendCanvas{
+  width:100%;
+  height:120px;
+  display:block;
+  background:var(--bg-raised);
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+
+/* Export section */
+.export-row{
+  display:flex;
+  gap:8px;
+  margin-bottom:10px;
+}
+.export-row select, .export-row input{
+  flex:1;
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:9px 10px;
+  font-family:'Inter',sans-serif;
+  font-size:14px;
+  background:var(--bg-raised);
+  color:var(--ink);
+}
+.export-btn{
+  width:100%;
+  background:var(--green);
+  color:var(--bg-raised);
+  border:none;
+  border-radius:12px;
+  padding:12px;
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:15px;
+  cursor:pointer;
+}
+.export-btn:disabled{
+  background:var(--line);
+  color:var(--ink-soft);
+  cursor:not-allowed;
+}
+.export-presets{
+  display:flex;
+  gap:6px;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+.preset-btn{
+  background:var(--bg);
+  border:1px solid var(--line);
+  color:var(--green-deep);
+  border-radius:20px;
+  padding:7px 12px;
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12px;
+  cursor:pointer;
+}
+.preset-btn.active{
+  background:var(--green);
+  border-color:var(--green);
+  color:var(--bg-raised);
+}
+.export-preview{
+  background:var(--bg);
+  border:1px dashed var(--line);
+  border-radius:12px;
+  padding:12px 14px;
+  font-size:13px;
+  color:var(--ink-soft);
+  margin-bottom:12px;
+  line-height:1.5;
+}
+.export-preview .preview-total{
+  font-family:'IBM Plex Mono',monospace;
+  font-weight:600;
+  color:var(--green-deep);
+  font-size:15px;
+  display:block;
+  margin-top:2px;
+}
+.export-hint{
+  font-size:11px;
+  color:var(--ink-soft);
+  text-align:center;
+  margin-top:8px;
+}
+.export-result{
+  margin-top:10px;
+}
+.export-result.show{
+  background:var(--gold-soft);
+  border-radius:12px;
+  padding:12px;
+  text-align:center;
+}
+.export-download-link{
+  display:block;
+  background:var(--green-deep);
+  color:var(--bg-raised) !important;
+  text-decoration:none;
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:15px;
+  padding:13px;
+  border-radius:12px;
+  margin-top:4px;
+}
+.export-result-note{
+  font-size:12px;
+  color:var(--green-deep);
+  font-family:'Inter',sans-serif;
+}
+
+/* History */
+.history{margin-top:30px;}
+.history h2{
+  font-family:'Fraunces',serif;
+  font-size:20px;
+  font-weight:600;
+  color:var(--green-deep);
+  margin:0 0 10px;
+}
+.hist-item{
+  background:var(--bg-raised);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px 14px;
+  margin-bottom:8px;
+}
+.hist-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+}
+.hist-date{font-weight:600; font-size:14px;}
+.hist-total{
+  font-family:'IBM Plex Mono',monospace;
+  font-weight:600;
+  color:var(--green);
+  font-size:14px;
+}
+.hist-detail{
+  display:none;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px dashed var(--line);
+  font-size:13px;
+  font-family:'IBM Plex Mono',monospace;
+  color:var(--ink-soft);
+}
+.hist-detail.open{display:block;}
+.hist-detail-row{display:flex; justify-content:space-between; padding:3px 0;}
+.hist-actions{
+  display:flex;
+  gap:8px;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px dashed var(--line);
+}
+.empty-note{
+  font-size:13px;
+  color:var(--ink-soft);
+  padding:14px;
+  text-align:center;
+  font-style:italic;
+}
+
+/* In-app dialog (replaces native confirm/alert, which some installed-to-home-screen apps block) */
+.dialog-overlay{
+  position:fixed; inset:0;
+  background:rgba(21,32,24,0.55);
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+  z-index:1000;
+  padding:0;
+}
+.dialog-overlay.open{display:flex;}
+.dialog-box{
+  background:var(--bg-raised);
+  border-radius:20px 20px 0 0;
+  padding:22px 20px calc(20px + env(safe-area-inset-bottom));
+  width:100%;
+  max-width:520px;
+  box-shadow:0 -6px 24px rgba(0,0,0,0.2);
+}
+@media (min-width:560px){
+  .dialog-overlay{align-items:center;}
+  .dialog-box{border-radius:18px; padding:22px;}
+}
+.dialog-message{
+  font-family:'Inter',sans-serif;
+  font-size:15px;
+  color:var(--ink);
+  line-height:1.5;
+  margin-bottom:18px;
+}
+.dialog-actions{display:flex; gap:10px;}
+.dialog-actions button{
+  flex:1;
+  border:none;
+  border-radius:12px;
+  padding:13px;
+  font-family:'Fraunces',serif;
+  font-weight:600;
+  font-size:15px;
+  cursor:pointer;
+}
+.dialog-cancel{background:var(--bg); color:var(--ink-soft); border:1px solid var(--line) !important;}
+.dialog-confirm{background:var(--clay); color:var(--bg-raised);}
+.dialog-confirm.safe{background:var(--green);}
+.dialog-ok{background:var(--green); color:var(--bg-raised);}
+</style>
+</head>
+<body>
+<div class="dialog-overlay" id="dialogOverlay">
+  <div class="dialog-box">
+    <div class="dialog-message" id="dialogMessage"></div>
+    <div class="dialog-actions" id="dialogActions"></div>
+  </div>
+</div>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Private &middot; just for you</div>
+    <h1>Milk Record</h1>
+    <div class="datebar">
+      <button id="prevDay">‹</button>
+      <input type="date" id="dateInput">
+      <button id="nextDay">›</button>
+    </div>
+  </header>
+
+  <div class="reminder-banner" id="reminderBanner">
+    <div class="reminder-text">It's been a while since your last backup — protect your records.</div>
+    <div class="reminder-actions">
+      <button id="reminderBackupBtn">Back up now</button>
+      <button id="reminderDismissBtn">Later</button>
+    </div>
+  </div>
+
+  <div class="gauge">
+    <div class="gauge-label">Total for the day</div>
+    <div class="gauge-total"><span id="dayTotal">0.0</span><span class="unit">litres</span></div>
+    <div class="gauge-ticks" id="gaugeTicks"></div>
+    <div class="gauge-sessions">
+      <div>Morning <b id="sumMorning">0.0</b></div>
+      <div>Afternoon <b id="sumAfternoon">0.0</b></div>
+      <div>Evening <b id="sumEvening">0.0</b></div>
+    </div>
+  </div>
+
+  <div class="session-tabs" id="sessionTabs"></div>
+  <div id="sessionPanel"></div>
+
+  <div class="section-block">
+    <div class="trend-header">
+      <h2>Production trend</h2>
+      <span class="trend-badge" id="trendBadge">—</span>
+    </div>
+    <canvas id="trendCanvas"></canvas>
+  </div>
+
+  <div class="section-block">
+    <button class="section-toggle" id="manageToggle">+ Manage cows</button>
+    <div class="section-body" id="manageBody">
+      <div class="add-cow-row">
+        <input type="text" id="newCowName" placeholder="Cow name or tag e.g. Wanjiru">
+        <button id="addCowBtn">Add</button>
+      </div>
+      <div id="cowList"></div>
+    </div>
+  </div>
+
+  <div class="section-block">
+    <button class="section-toggle" id="backupToggle">+ Backup &amp; Restore</button>
+    <div class="section-body" id="backupBody">
+      <p class="backup-blurb">Your records live only on this phone. Save a backup file every so often — to Google Drive, WhatsApp, or email — so you never lose them if you get a new phone or clear browser data.</p>
+      <button class="export-btn" id="backupBtn">Save backup file</button>
+      <div class="backup-last" id="backupLastInfo"></div>
+      <div class="export-result" id="backupResult"></div>
+
+      <div class="backup-divider">Restore from a backup file</div>
+      <p class="backup-blurb">This replaces everything currently on this phone with what's in the file.</p>
+      <input type="file" id="restoreFileInput" accept="application/json,.json" class="restore-file-input">
+    </div>
+  </div>
+
+  <div class="section-block">
+    <button class="section-toggle" id="exportToggle">+ Export as PDF</button>
+    <div class="section-body" id="exportBody">
+      <div class="export-presets" id="exportPresets">
+        <button data-preset="today" class="preset-btn">Today</button>
+        <button data-preset="week" class="preset-btn">This week</button>
+        <button data-preset="month" class="preset-btn">This month</button>
+        <button data-preset="year" class="preset-btn">This year</button>
+      </div>
+
+      <div class="export-row">
+        <select id="exportRange">
+          <option value="day">Specific day</option>
+          <option value="week">Week containing a date</option>
+          <option value="month">A month</option>
+          <option value="year">A year</option>
+        </select>
+      </div>
+      <div class="export-row" id="exportDateWrap">
+        <input type="date" id="exportDay">
+      </div>
+
+      <div class="export-preview" id="exportPreview">Pick a range to see what will be exported.</div>
+
+      <button class="export-btn" id="exportBtn" disabled>Export PDF</button>
+      <div class="export-hint">Needs internet the first time you export (to load the PDF tool).</div>
+      <div class="export-result" id="exportResult"></div>
+    </div>
+  </div>
+
+  <div class="history">
+    <h2>History</h2>
+    <div id="historyList"><div class="empty-note">Loading…</div></div>
+  </div>
+</div>
+
+<script>
+const SESSIONS = [
+  {key:'morning', label:'Morning', color:'#D9A441'},
+  {key:'afternoon', label:'Afternoon', color:'#24402C'},
+  {key:'evening', label:'Evening', color:'#8B5E3C'}
+];
+
+let cows = [];
+let currentDate = todayStr();
+let currentRecord = {};
+let activeSession = 'morning';
+
+function pickDefaultSession(){
+  const hour = new Date().getHours();
+  const timeGuess = hour < 11 ? 'morning' : (hour < 16 ? 'afternoon' : 'evening');
+  const order = ['morning','afternoon','evening'];
+  // Prefer the first not-yet-recorded session; fall back to the time-of-day guess
+  const firstUnrecorded = order.find(s => !sessionIsRecorded(s));
+  return firstUnrecorded || timeGuess;
+}
+
+function todayStr(){
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+function fmt(n){ return (Math.round(n*10)/10).toFixed(1); }
+
+/* In-app dialog — replaces window.confirm/alert, which unreliable in installed home-screen apps */
+function appDialog(message, buttons){
+  return new Promise(resolve => {
+    const overlay = document.getElementById('dialogOverlay');
+    const msgEl = document.getElementById('dialogMessage');
+    const actionsEl = document.getElementById('dialogActions');
+    msgEl.textContent = message;
+    actionsEl.innerHTML = '';
+    buttons.forEach(b => {
+      const btn = document.createElement('button');
+      btn.textContent = b.label;
+      btn.className = b.className;
+      btn.addEventListener('click', () => {
+        overlay.classList.remove('open');
+        resolve(b.value);
+      });
+      actionsEl.appendChild(btn);
+    });
+    overlay.classList.add('open');
+  });
+}
+function appConfirm(message, {confirmLabel='Confirm', cancelLabel='Cancel', danger=true} = {}){
+  return appDialog(message, [
+    {label:cancelLabel, className:'dialog-cancel', value:false},
+    {label:confirmLabel, className: danger ? 'dialog-confirm' : 'dialog-confirm safe', value:true}
+  ]);
+}
+function appAlert(message){
+  return appDialog(message, [{label:'OK', className:'dialog-ok', value:true}]);
+}
+
+function makeId(){
+  if(window.crypto && crypto.randomUUID) return 'c-' + crypto.randomUUID();
+  return 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2,8);
+}
+
+const STORE_PREFIX = 'milkrecord:';
+
+async function storeGet(key){
+  try{
+    const raw = localStorage.getItem(STORE_PREFIX + key);
+    return raw ? JSON.parse(raw) : null;
+  }catch(e){ console.error(e); return null; }
+}
+async function storeSet(key, value){
+  try{
+    localStorage.setItem(STORE_PREFIX + key, JSON.stringify(value));
+    return true;
+  }catch(e){ console.error(e); return false; }
+}
+async function storeDelete(key){
+  try{
+    localStorage.removeItem(STORE_PREFIX + key);
+    return true;
+  }catch(e){ console.error(e); return false; }
+}
+
+async function init(){
+  document.getElementById('dateInput').value = currentDate;
+  setExportDateInput('day', currentDate);
+  cows = await storeGet('cows') || [];
+  cows.forEach(c => { if(c.archived == null) c.archived = false; }); // migrate older data
+  if(cows.length === 0){
+    cows = [
+      {id: 'c1', name: 'Cow 1', archived:false},
+      {id: 'c2', name: 'Cow 2', archived:false}
+    ];
+    await storeSet('cows', cows);
+  }
+  await loadDay(currentDate);
+  renderCowManageList();
+  await renderHistory();
+  await renderTrend();
+  checkBackupReminder();
+}
+
+function activeCows(){ return cows.filter(c => !c.archived); }
+
+async function loadDay(dateStr){
+  currentDate = dateStr;
+  document.getElementById('dateInput').value = dateStr;
+  const rec = await storeGet('day:' + dateStr);
+  currentRecord = rec || {};
+  activeSession = pickDefaultSession();
+  renderSessionTabs(); renderActiveSession();
+  updateGauge();
+}
+
+function sessionIsRecorded(sessKey){
+  return activeCows().some(c => currentRecord[c.id] && currentRecord[c.id][sessKey] != null && currentRecord[c.id][sessKey] !== '');
+}
+
+function renderSessionTabs(){
+  const tabsEl = document.getElementById('sessionTabs');
+  tabsEl.innerHTML = '';
+  SESSIONS.forEach(sess => {
+    const recorded = sessionIsRecorded(sess.key);
+    const tab = document.createElement('div');
+    tab.className = 'session-tab' + (sess.key === activeSession ? ' active' : '') + (recorded ? ' recorded' : '');
+    tab.innerHTML = `<span class="tab-dot"></span><span class="tab-label">${sess.label}</span>`;
+    tab.addEventListener('click', () => {
+      activeSession = sess.key;
+      renderSessionTabs();
+      renderActiveSession();
+    });
+    tabsEl.appendChild(tab);
+  });
+}
+
+function renderActiveSession(){
+  const panel = document.getElementById('sessionPanel');
+  panel.innerHTML = '';
+  const active = activeCows();
+  if(active.length === 0){
+    panel.innerHTML = '<div class="empty-note">No cows added yet. Open "Manage cows" below to add one.</div>';
+    return;
+  }
+  const sess = SESSIONS.find(s => s.key === activeSession);
+  const recorded = sessionIsRecorded(sess.key);
+  const wrap = document.createElement('div');
+  wrap.className = 'session';
+  wrap.innerHTML = `
+    <div class="session-head">
+      <div class="session-dot" style="background:${sess.color}"></div>
+      <div class="session-title">${sess.label}</div>
+      <div class="session-sub ${recorded ? 'recorded' : ''}" data-sess-sub="${sess.key}">${recorded ? 'Recorded ✓' : 'Not recorded yet'}</div>
+    </div>
+  `;
+  active.forEach(cow => {
+    const val = (currentRecord[cow.id] && currentRecord[cow.id][sess.key] != null) ? currentRecord[cow.id][sess.key] : '';
+    const row = document.createElement('div');
+    row.className = 'cow-row';
+    row.innerHTML = `
+      <div class="cow-name">${escapeHtml(cow.name)}</div>
+      <div class="cow-input-group">
+        <button class="dec" data-cow="${cow.id}" data-sess="${sess.key}">−</button>
+        <input type="number" inputmode="decimal" step="0.5" min="0"
+               data-cow="${cow.id}" data-sess="${sess.key}"
+               value="${val}" placeholder="0">
+        <button class="inc" data-cow="${cow.id}" data-sess="${sess.key}">+</button>
+      </div>
+    `;
+    wrap.appendChild(row);
+  });
+  const saveRow = document.createElement('div');
+  saveRow.className = 'session-save-row';
+  saveRow.innerHTML = `
+    <div class="session-status" data-status="${sess.key}"></div>
+    <button class="session-save-btn" data-savesess="${sess.key}">Save ${sess.label.toLowerCase()}</button>
+  `;
+  wrap.appendChild(saveRow);
+  panel.appendChild(wrap);
+
+  panel.querySelectorAll('input[type=number]').forEach(inp => {
+    inp.addEventListener('input', onValueChange);
+  });
+  panel.querySelectorAll('.inc').forEach(btn => btn.addEventListener('click', () => step(btn, 0.5)));
+  panel.querySelectorAll('.dec').forEach(btn => btn.addEventListener('click', () => step(btn, -0.5)));
+  panel.querySelectorAll('[data-savesess]').forEach(btn => {
+    btn.addEventListener('click', () => saveSession(btn.dataset.savesess));
+  });
+}
+
+function step(btn, delta){
+  const cowId = btn.dataset.cow, sess = btn.dataset.sess;
+  const input = document.querySelector(`input[data-cow="${cowId}"][data-sess="${sess}"]`);
+  let v = parseFloat(input.value) || 0;
+  v = Math.max(0, v + delta);
+  input.value = v;
+  onValueChangeFor(cowId, sess, v);
+}
+
+function onValueChange(e){
+  const cowId = e.target.dataset.cow, sess = e.target.dataset.sess;
+  const v = parseFloat(e.target.value) || 0;
+  onValueChangeFor(cowId, sess, v);
+}
+
+function onValueChangeFor(cowId, sess, v){
+  if(!currentRecord[cowId]) currentRecord[cowId] = {};
+  currentRecord[cowId][sess] = v;
+  updateGauge();
+}
+
+async function saveSession(sessKey){
+  const ok = await storeSet('day:' + currentDate, currentRecord);
+  const statusEl = document.querySelector(`[data-status="${sessKey}"]`);
+  if(ok){
+    if(statusEl) statusEl.textContent = 'Saved ✓';
+    let dates = await storeGet('dates-index') || [];
+    if(!dates.includes(currentDate)){
+      dates.push(currentDate);
+      dates.sort().reverse();
+      await storeSet('dates-index', dates);
+    }
+    renderSessionTabs();
+    await renderHistory();
+    await renderTrend();
+    const order = ['morning','afternoon','evening'];
+    const next = order.find(s => s !== sessKey && !sessionIsRecorded(s));
+    if(next){
+      setTimeout(() => {
+        activeSession = next;
+        renderSessionTabs();
+        renderActiveSession();
+      }, 600);
+    }else{
+      renderActiveSession();
+    }
+  }else{
+    if(statusEl) statusEl.textContent = 'Could not save';
+    setTimeout(() => { if(statusEl) statusEl.textContent = ''; }, 2200);
+  }
+}
+
+function updateGauge(){
+  let totals = {morning:0, afternoon:0, evening:0};
+  Object.values(currentRecord).forEach(rec => {
+    SESSIONS.forEach(s => { totals[s.key] += (rec[s.key] || 0); });
+  });
+  const dayTotal = totals.morning + totals.afternoon + totals.evening;
+  document.getElementById('dayTotal').textContent = fmt(dayTotal);
+  document.getElementById('sumMorning').textContent = fmt(totals.morning);
+  document.getElementById('sumAfternoon').textContent = fmt(totals.afternoon);
+  document.getElementById('sumEvening').textContent = fmt(totals.evening);
+
+  const ticksEl = document.getElementById('gaugeTicks');
+  ticksEl.innerHTML = '';
+  const tickCount = 30;
+  const maxScale = 60;
+  const filledTicks = Math.round((dayTotal / maxScale) * tickCount);
+  for(let i=0;i<tickCount;i++){
+    const t = document.createElement('div');
+    t.className = 'tick' + (i < filledTicks ? ' filled' : '');
+    ticksEl.appendChild(t);
+  }
+}
+
+document.getElementById('dateInput').addEventListener('change', async (e) => {
+  await loadDay(e.target.value);
+});
+document.getElementById('prevDay').addEventListener('click', async () => {
+  const d = new Date(currentDate + 'T00:00:00');
+  d.setDate(d.getDate() - 1);
+  await loadDay(d.toISOString().slice(0,10));
+});
+document.getElementById('nextDay').addEventListener('click', async () => {
+  const d = new Date(currentDate + 'T00:00:00');
+  d.setDate(d.getDate() + 1);
+  await loadDay(d.toISOString().slice(0,10));
+});
+
+document.getElementById('manageToggle').addEventListener('click', () => {
+  const body = document.getElementById('manageBody');
+  const open = body.classList.toggle('open');
+  document.getElementById('manageToggle').textContent = open ? '− Manage cows' : '+ Manage cows';
+});
+document.getElementById('backupToggle').addEventListener('click', () => {
+  const body = document.getElementById('backupBody');
+  const open = body.classList.toggle('open');
+  document.getElementById('backupToggle').textContent = open ? '− Backup & Restore' : '+ Backup & Restore';
+  if(open) renderBackupLastInfo();
+});
+document.getElementById('exportToggle').addEventListener('click', () => {
+  const body = document.getElementById('exportBody');
+  const open = body.classList.toggle('open');
+  document.getElementById('exportToggle').textContent = open ? '− Export as PDF' : '+ Export as PDF';
+  if(open) updateExportPreview();
+});
+
+document.getElementById('addCowBtn').addEventListener('click', async () => {
+  const input = document.getElementById('newCowName');
+  const name = input.value.trim();
+  if(!name) return;
+  const id = makeId();
+  cows.push({id, name, archived:false});
+  await storeSet('cows', cows);
+  input.value = '';
+  renderCowManageList();
+  renderSessionTabs(); renderActiveSession();
+});
+
+function renderCowManageList(){
+  const list = document.getElementById('cowList');
+  list.innerHTML = '';
+  const active = cows.filter(c => !c.archived);
+  const archived = cows.filter(c => c.archived);
+
+  if(active.length === 0){
+    list.innerHTML = '<div class="empty-note">No cows yet.</div>';
+  }
+  active.forEach(cow => {
+    const item = document.createElement('div');
+    item.className = 'cow-manage-item';
+    item.innerHTML = `
+      <span data-namedisplay="${cow.id}">${escapeHtml(cow.name)}</span>
+      <button class="btn-outline green" data-rename="${cow.id}">Rename</button>
+      <button class="btn-outline" data-remove="${cow.id}">Remove</button>
+    `;
+    list.appendChild(item);
+  });
+
+  if(archived.length > 0){
+    const archHeader = document.createElement('div');
+    archHeader.className = 'archived-header';
+    archHeader.textContent = 'Previously removed';
+    list.appendChild(archHeader);
+    archived.forEach(cow => {
+      const item = document.createElement('div');
+      item.className = 'cow-manage-item archived';
+      item.innerHTML = `
+        <span>${escapeHtml(cow.name)}</span>
+        <button class="btn-outline green" data-restore="${cow.id}">Restore</button>
+      `;
+      list.appendChild(item);
+    });
+  }
+
+  list.querySelectorAll('[data-remove]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      try{
+        const id = btn.dataset.remove;
+        const cow = cows.find(c => c.id === id);
+        if(!cow) return;
+        const proceed = await appConfirm(`Remove ${cow.name}? Its past records stay safely in your history and exports — you can restore it any time.`, {confirmLabel:'Remove'});
+        if(!proceed) return;
+        cow.archived = true;
+        await storeSet('cows', cows);
+        renderCowManageList();
+        renderSessionTabs(); renderActiveSession();
+        updateGauge();
+      }catch(err){
+        console.error(err);
+        await appAlert('Something went wrong removing that cow — please try again.');
+      }
+    });
+  });
+
+  list.querySelectorAll('[data-restore]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      try{
+        const id = btn.dataset.restore;
+        const cow = cows.find(c => c.id === id);
+        if(!cow) return;
+        cow.archived = false;
+        await storeSet('cows', cows);
+        renderCowManageList();
+        renderSessionTabs(); renderActiveSession();
+      }catch(err){
+        console.error(err);
+        await appAlert('Something went wrong restoring that cow — please try again.');
+      }
+    });
+  });
+
+  list.querySelectorAll('[data-rename]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.rename;
+      const cow = cows.find(c => c.id === id);
+      const item = btn.closest('.cow-manage-item');
+      const nameSpan = item.querySelector('[data-namedisplay]');
+      const inputEl = document.createElement('input');
+      inputEl.className = 'rename-input';
+      inputEl.value = cow.name;
+      nameSpan.replaceWith(inputEl);
+      inputEl.focus();
+      inputEl.select();
+
+      const confirmSave = async () => {
+        try{
+          const newName = inputEl.value.trim();
+          if(newName) cow.name = newName;
+          await storeSet('cows', cows);
+          renderCowManageList();
+          renderSessionTabs(); renderActiveSession();
+          renderHistory();
+        }catch(err){
+          console.error(err);
+          await appAlert('Could not save that name — please try again.');
+        }
+      };
+      btn.textContent = 'Save';
+      btn.removeAttribute('data-rename');
+      btn.addEventListener('click', confirmSave, {once:true});
+      inputEl.addEventListener('keydown', (ev) => { if(ev.key === 'Enter') confirmSave(); });
+    }, {once:true});
+  });
+}
+
+async function renderHistory(){
+  const listEl = document.getElementById('historyList');
+  const dates = (await storeGet('dates-index')) || [];
+  if(dates.length === 0){
+    listEl.innerHTML = '<div class="empty-note">No records saved yet.</div>';
+    return;
+  }
+  listEl.innerHTML = '';
+  const recent = dates.slice(0, 30);
+  for(const d of recent){
+    const rec = await storeGet('day:' + d);
+    if(!rec) continue;
+    let total = 0;
+    const perCow = [];
+    Object.entries(rec).forEach(([cowId, sess]) => {
+      const cowTotal = (sess.morning||0)+(sess.afternoon||0)+(sess.evening||0);
+      total += cowTotal;
+      const cow = cows.find(c => c.id === cowId);
+      perCow.push({name: cow ? cow.name : 'Removed cow', total: cowTotal});
+    });
+    const item = document.createElement('div');
+    item.className = 'hist-item';
+    item.innerHTML = `
+      <div class="hist-top">
+        <div class="hist-date">${formatDateLabel(d)}</div>
+        <div class="hist-total">${fmt(total)} L</div>
+      </div>
+      <div class="hist-detail">
+        ${perCow.map(c => `<div class="hist-detail-row"><span>${escapeHtml(c.name)}</span><span>${fmt(c.total)} L</span></div>`).join('')}
+        <div class="hist-actions">
+          <button class="btn-outline green" data-edit="${d}">Edit</button>
+          <button class="btn-outline" data-delete="${d}">Delete</button>
+        </div>
+      </div>
+    `;
+    item.querySelector('.hist-top').addEventListener('click', () => {
+      item.querySelector('.hist-detail').classList.toggle('open');
+    });
+    listEl.appendChild(item);
+  }
+
+  listEl.querySelectorAll('[data-edit]').forEach(btn => {
+    btn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      await loadDay(btn.dataset.edit);
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  });
+  listEl.querySelectorAll('[data-delete]').forEach(btn => {
+    btn.addEventListener('click', async (e) => {
+      e.stopPropagation();
+      const d = btn.dataset.delete;
+      const proceed = await appConfirm(`Delete the record for ${formatDateLabel(d)}? This can't be undone.`, {confirmLabel:'Delete'});
+      if(!proceed) return;
+      await storeDelete('day:' + d);
+      let dates = await storeGet('dates-index') || [];
+      dates = dates.filter(x => x !== d);
+      await storeSet('dates-index', dates);
+      if(d === currentDate) await loadDay(currentDate);
+      await renderHistory();
+      await renderTrend();
+    });
+  });
+}
+
+function formatDateLabel(dateStr){
+  const d = new Date(dateStr + 'T00:00:00');
+  const opts = { weekday:'short', day:'numeric', month:'short' };
+  return d.toLocaleDateString('en-GB', opts);
+}
+function formatDateLabelLong(dateStr){
+  const d = new Date(dateStr + 'T00:00:00');
+  const opts = { weekday:'long', day:'numeric', month:'long', year:'numeric' };
+  return d.toLocaleDateString('en-GB', opts);
+}
+
+function escapeHtml(str){
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+/* ---------- Trend chart ---------- */
+async function renderTrend(){
+  const dates = (await storeGet('dates-index')) || [];
+  const sorted = [...dates].sort();
+  const last = sorted.slice(-14);
+  const points = [];
+  for(const d of last){
+    const rec = await storeGet('day:' + d);
+    if(!rec) continue;
+    let total = 0;
+    Object.values(rec).forEach(sess => { total += (sess.morning||0)+(sess.afternoon||0)+(sess.evening||0); });
+    points.push({date:d, total});
+  }
+  drawTrendChart(points);
+
+  const badge = document.getElementById('trendBadge');
+  if(points.length < 2){
+    badge.textContent = 'Need more days of records';
+    badge.classList.remove('down');
+    return;
+  }
+  const recentN = Math.min(3, Math.floor(points.length/2)) || 1;
+  const recentAvg = avg(points.slice(-recentN).map(p => p.total));
+  const priorAvg = avg(points.slice(-(recentN*2), -recentN).map(p => p.total));
+  if(priorAvg === 0){
+    badge.textContent = 'Not enough history yet';
+    badge.classList.remove('down');
+    return;
+  }
+  const change = ((recentAvg - priorAvg) / priorAvg) * 100;
+  const arrow = change >= 0 ? '↑' : '↓';
+  badge.textContent = `${arrow} ${Math.abs(change).toFixed(0)}% vs previous days`;
+  badge.classList.toggle('down', change < 0);
+}
+
+function avg(arr){
+  if(arr.length === 0) return 0;
+  return arr.reduce((a,b) => a+b, 0) / arr.length;
+}
+
+function drawTrendChart(points){
+  const canvas = document.getElementById('trendCanvas');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+  const w = rect.width || 480;
+  const h = 120;
+  canvas.width = w * dpr;
+  canvas.height = h * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  ctx.clearRect(0,0,w,h);
+
+  if(points.length === 0){
+    ctx.fillStyle = '#5B6A5D';
+    ctx.font = '12px Inter, sans-serif';
+    ctx.fillText('No records yet — save a session to see your trend', 12, h/2);
+    return;
+  }
+
+  const pad = {top:14, right:14, bottom:20, left:14};
+  const plotW = w - pad.left - pad.right;
+  const plotH = h - pad.top - pad.bottom;
+  const max = Math.max(...points.map(p => p.total), 1);
+  const min = 0;
+
+  const xFor = (i) => pad.left + (points.length === 1 ? plotW/2 : (i/(points.length-1))*plotW);
+  const yFor = (v) => pad.top + plotH - ((v-min)/(max-min || 1))*plotH;
+
+  // line
+  ctx.beginPath();
+  points.forEach((p,i) => {
+    const x = xFor(i), y = yFor(p.total);
+    if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  });
+  ctx.strokeStyle = '#D9A441';
+  ctx.lineWidth = 2.5;
+  ctx.lineJoin = 'round';
+  ctx.stroke();
+
+  // fill under line
+  ctx.lineTo(xFor(points.length-1), pad.top+plotH);
+  ctx.lineTo(xFor(0), pad.top+plotH);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(217,164,65,0.12)';
+  ctx.fill();
+
+  // dots
+  points.forEach((p,i) => {
+    ctx.beginPath();
+    ctx.arc(xFor(i), yFor(p.total), 3, 0, Math.PI*2);
+    ctx.fillStyle = '#24402C';
+    ctx.fill();
+  });
+
+  // first/last date labels
+  ctx.fillStyle = '#5B6A5D';
+  ctx.font = '10px "IBM Plex Mono", monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText(shortLabel(points[0].date), pad.left, h-4);
+  ctx.textAlign = 'right';
+  ctx.fillText(shortLabel(points[points.length-1].date), w-pad.right, h-4);
+}
+
+function shortLabel(dateStr){
+  const d = new Date(dateStr + 'T00:00:00');
+  return d.toLocaleDateString('en-GB', {day:'numeric', month:'short'});
+}
+
+/* ---------- Export as PDF (via browser print) ---------- */
+document.getElementById('exportRange').addEventListener('change', (e) => {
+  setExportDateInput(e.target.value);
+  clearPresetActive();
+  updateExportPreview();
+});
+
+function setExportDateInput(type, value){
+  const wrap = document.getElementById('exportDateWrap');
+  if(type === 'day' || type === 'week'){
+    wrap.innerHTML = `<input type="date" id="exportDay">`;
+    document.getElementById('exportDay').value = value || currentDate;
+    document.getElementById('exportDay').addEventListener('change', () => { clearPresetActive(); updateExportPreview(); });
+  }else if(type === 'month'){
+    wrap.innerHTML = `<input type="month" id="exportMonth">`;
+    document.getElementById('exportMonth').value = value || currentDate.slice(0,7);
+    document.getElementById('exportMonth').addEventListener('change', () => { clearPresetActive(); updateExportPreview(); });
+  }else if(type === 'year'){
+    wrap.innerHTML = `<input type="number" id="exportYear" min="2000" max="2100">`;
+    document.getElementById('exportYear').value = value || currentDate.slice(0,4);
+    document.getElementById('exportYear').addEventListener('change', () => { clearPresetActive(); updateExportPreview(); });
+  }
+}
+
+function clearPresetActive(){
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+}
+
+document.querySelectorAll('.preset-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    clearPresetActive();
+    btn.classList.add('active');
+    const preset = btn.dataset.preset;
+    const rangeSelect = document.getElementById('exportRange');
+    if(preset === 'today'){
+      rangeSelect.value = 'day';
+      setExportDateInput('day', currentDate);
+    }else if(preset === 'week'){
+      rangeSelect.value = 'week';
+      setExportDateInput('week', currentDate);
+    }else if(preset === 'month'){
+      rangeSelect.value = 'month';
+      setExportDateInput('month', currentDate.slice(0,7));
+    }else if(preset === 'year'){
+      rangeSelect.value = 'year';
+      setExportDateInput('year', currentDate.slice(0,4));
+    }
+    updateExportPreview();
+  });
+});
+
+function getExportRange(){
+  const type = document.getElementById('exportRange').value;
+  if(type === 'day'){
+    const el = document.getElementById('exportDay');
+    const d = (el && el.value) || currentDate;
+    return {start:d, end:d, label: formatDateLabelLong(d)};
+  }
+  if(type === 'week'){
+    const el = document.getElementById('exportDay');
+    const d = new Date(((el && el.value) || currentDate) + 'T00:00:00');
+    const day = d.getDay();
+    const diffToMonday = (day === 0 ? -6 : 1) - day;
+    const monday = new Date(d); monday.setDate(d.getDate() + diffToMonday);
+    const sunday = new Date(monday); sunday.setDate(monday.getDate() + 6);
+    const s = monday.toISOString().slice(0,10), e = sunday.toISOString().slice(0,10);
+    return {start:s, end:e, label: `Week of ${formatDateLabel(s)} – ${formatDateLabel(e)}`};
+  }
+  if(type === 'month'){
+    const el = document.getElementById('exportMonth');
+    const m = (el && el.value) || currentDate.slice(0,7);
+    const [y, mo] = m.split('-').map(Number);
+    const start = `${y}-${String(mo).padStart(2,'0')}-01`;
+    const lastDay = new Date(y, mo, 0).getDate();
+    const end = `${y}-${String(mo).padStart(2,'0')}-${String(lastDay).padStart(2,'0')}`;
+    const label = new Date(start+'T00:00:00').toLocaleDateString('en-GB', {month:'long', year:'numeric'});
+    return {start, end, label};
+  }
+  if(type === 'year'){
+    const el = document.getElementById('exportYear');
+    const y = (el && el.value) || currentDate.slice(0,4);
+    return {start:`${y}-01-01`, end:`${y}-12-31`, label:`Year ${y}`};
+  }
+}
+
+async function collectExportData(range){
+  const dates = ((await storeGet('dates-index')) || []).filter(d => d >= range.start && d <= range.end).sort();
+  const rows = [];
+  let grandTotal = 0;
+  const cowTotals = {};
+  for(const d of dates){
+    const rec = await storeGet('day:' + d);
+    if(!rec) continue;
+    let dayTotal = 0, morning = 0, afternoon = 0, evening = 0;
+    Object.entries(rec).forEach(([cowId, sess]) => {
+      const sm = sess.morning||0, sa = sess.afternoon||0, se = sess.evening||0;
+      morning += sm; afternoon += sa; evening += se;
+      const t = sm + sa + se;
+      dayTotal += t;
+      const cow = cows.find(c => c.id === cowId);
+      const name = cow ? cow.name : 'Removed cow';
+      cowTotals[name] = (cowTotals[name]||0) + t;
+    });
+    grandTotal += dayTotal;
+    rows.push({date:d, morning, afternoon, evening, total:dayTotal});
+  }
+  return {rows, grandTotal, cowTotals};
+}
+
+let previewToken = 0;
+async function updateExportPreview(){
+  const myToken = ++previewToken;
+  const previewEl = document.getElementById('exportPreview');
+  const btn = document.getElementById('exportBtn');
+  const resultEl = document.getElementById('exportResult');
+  if(resultEl){ resultEl.className = 'export-result'; resultEl.innerHTML = ''; }
+  previewEl.textContent = 'Checking your records…';
+  const range = getExportRange();
+  const data = await collectExportData(range);
+  if(myToken !== previewToken) return; // a newer request superseded this one
+  if(data.rows.length === 0){
+    previewEl.innerHTML = `No milk records found for <b>${range.label}</b> yet.`;
+    btn.disabled = true;
+  }else{
+    previewEl.innerHTML = `${range.label} — ${data.rows.length} day${data.rows.length===1?'':'s'} recorded<span class="preview-total">${fmt(data.grandTotal)} litres total</span>`;
+    btn.disabled = false;
+  }
+}
+
+async function ensureJsPDF(){
+  if(window.jspdf && window.jspdf.jsPDF) return true;
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (result) => { if(!settled){ settled = true; resolve(result); } };
+    const timeoutId = setTimeout(() => finish(false), 10000); // don't hang forever on a slow/blocked connection
+
+    const existing = document.getElementById('jspdf-lib');
+    if(existing){
+      if(window.jspdf && window.jspdf.jsPDF){ clearTimeout(timeoutId); finish(true); return; }
+      existing.addEventListener('load', () => { clearTimeout(timeoutId); finish(!!(window.jspdf && window.jspdf.jsPDF)); });
+      existing.addEventListener('error', () => { clearTimeout(timeoutId); finish(false); });
+      return;
+    }
+    const s = document.createElement('script');
+    s.id = 'jspdf-lib';
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+    s.onload = () => { clearTimeout(timeoutId); finish(!!(window.jspdf && window.jspdf.jsPDF)); };
+    s.onerror = () => { clearTimeout(timeoutId); finish(false); };
+    document.head.appendChild(s);
+  });
+}
+
+function buildPdf(range, data){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+  const pageW = 210, pageH = 297;
+  const marginX = 14;
+  const contentW = pageW - marginX*2;
+  const GREEN = [36,64,44], GREEN_DEEP = [21,32,24], GOLD = [217,164,65];
+  const CREAM = [251,250,243], LINE = [217,213,194], INK = [28,38,32], INK_SOFT = [91,106,93];
+  let y;
+
+  // ---- Header band ----
+  doc.setFillColor(...GREEN_DEEP);
+  doc.rect(0, 0, pageW, 30, 'F');
+  doc.setTextColor(255,255,255);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(19);
+  doc.text('Milk Record', marginX, 17);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(11);
+  doc.text(range.label, marginX, 25);
+  doc.setTextColor(0,0,0);
+  y = 40;
+
+  // ---- Summary stat boxes ----
+  const avgPerDay = data.rows.length ? data.grandTotal / data.rows.length : 0;
+  const stats = [
+    {label:'TOTAL LITRES', value: fmt(data.grandTotal) + ' L'},
+    {label:'DAYS RECORDED', value: String(data.rows.length)},
+    {label:'DAILY AVERAGE', value: fmt(avgPerDay) + ' L'}
+  ];
+  const gap = 6;
+  const boxW = (contentW - gap*2) / 3;
+  const boxH = 22;
+  stats.forEach((s, i) => {
+    const bx = marginX + i*(boxW+gap);
+    doc.setFillColor(...CREAM);
+    doc.setDrawColor(...LINE);
+    doc.roundedRect(bx, y, boxW, boxH, 2, 2, 'FD');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.5);
+    doc.setTextColor(...INK_SOFT);
+    doc.text(s.label, bx+5, y+8);
+    doc.setFontSize(14);
+    doc.setTextColor(...GREEN_DEEP);
+    doc.text(s.value, bx+5, y+17);
+  });
+  y += boxH + 14;
+
+  // ---- Daily breakdown table ----
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(12.5);
+  doc.setTextColor(...GREEN_DEEP);
+  doc.text('Daily breakdown', marginX, y);
+  y += 7;
+
+  const cols = [
+    {label:'Date',      w: contentW*0.30, key:'date'},
+    {label:'Morning',   w: contentW*0.165, key:'morning'},
+    {label:'Afternoon', w: contentW*0.175, key:'afternoon'},
+    {label:'Evening',   w: contentW*0.16, key:'evening'},
+    {label:'Total (L)', w: contentW*0.20, key:'total'}
+  ];
+  const rowH = 8;
+
+  function tableHeader(yPos){
+    doc.setFillColor(...GREEN);
+    doc.rect(marginX, yPos, contentW, 9, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9);
+    doc.setTextColor(255,255,255);
+    let cx = marginX;
+    cols.forEach(c => { doc.text(c.label, cx+3.5, yPos+6); cx += c.w; });
+    return yPos + 9;
+  }
+  function ensureRoom(yPos, needed){
+    if(yPos + needed > pageH - 22){
+      doc.addPage();
+      return tableHeader(20);
+    }
+    return yPos;
+  }
+
+  y = tableHeader(y);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  data.rows.forEach((r, idx) => {
+    y = ensureRoom(y, rowH);
+    if(idx % 2 === 0){
+      doc.setFillColor(...CREAM);
+      doc.rect(marginX, y, contentW, rowH, 'F');
+    }
+    let cx = marginX;
+    doc.setTextColor(...INK);
+    doc.setFont('helvetica', 'normal');
+    doc.text(formatDateLabel(r.date), cx+3.5, y+5.6); cx += cols[0].w;
+    doc.text(fmt(r.morning), cx+3.5, y+5.6); cx += cols[1].w;
+    doc.text(fmt(r.afternoon), cx+3.5, y+5.6); cx += cols[2].w;
+    doc.text(fmt(r.evening), cx+3.5, y+5.6); cx += cols[3].w;
+    doc.setFont('helvetica', 'bold');
+    doc.text(fmt(r.total), cx+3.5, y+5.6);
+    y += rowH;
+  });
+
+  // Highlighted overall total row
+  y = ensureRoom(y, 10);
+  doc.setFillColor(...GOLD);
+  doc.rect(marginX, y, contentW, 10, 'F');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(10);
+  doc.setTextColor(...GREEN_DEEP);
+  doc.text('OVERALL TOTAL', marginX+3.5, y+6.8);
+  const totalColX = marginX + cols[0].w + cols[1].w + cols[2].w + cols[3].w;
+  doc.text(fmt(data.grandTotal) + ' L', totalColX+3.5, y+6.8);
+  y += 10 + 14;
+
+  // ---- Per-cow totals ----
+  y = ensureRoom(y, 30);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(12.5);
+  doc.setTextColor(...GREEN_DEEP);
+  doc.text('Totals per cow', marginX, y);
+  y += 7;
+
+  const cowCol1W = contentW*0.65, cowCol2W = contentW*0.35;
+  doc.setFillColor(...GREEN);
+  doc.rect(marginX, y, contentW, 9, 'F');
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9);
+  doc.setTextColor(255,255,255);
+  doc.text('Cow', marginX+3.5, y+6);
+  doc.text('Total (L)', marginX+cowCol1W+3.5, y+6);
+  y += 9;
+
+  const cowEntries = Object.entries(data.cowTotals).sort((a,b) => b[1]-a[1]);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9);
+  cowEntries.forEach(([name, t], idx) => {
+    y = ensureRoomCow(y);
+    if(idx % 2 === 0){
+      doc.setFillColor(...CREAM);
+      doc.rect(marginX, y, contentW, rowH, 'F');
+    }
+    doc.setTextColor(...INK);
+    doc.text(name, marginX+3.5, y+5.6);
+    doc.text(fmt(t), marginX+cowCol1W+3.5, y+5.6);
+    y += rowH;
+  });
+
+  function ensureRoomCow(yPos){
+    if(yPos + rowH > pageH - 22){ doc.addPage(); return 20; }
+    return yPos;
+  }
+
+  // ---- Footer: generated date + page numbers on every page ----
+  const totalPages = doc.internal.getNumberOfPages();
+  for(let p = 1; p <= totalPages; p++){
+    doc.setPage(p);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(150,150,150);
+    doc.text(`Generated ${formatDateLabelLong(todayStr())}`, marginX, pageH - 10);
+    doc.text(`Page ${p} of ${totalPages}`, pageW - marginX - 22, pageH - 10);
+  }
+
+  return doc;
+}
+
+let lastExportUrl = null;
+
+document.getElementById('exportBtn').addEventListener('click', async () => {
+  const range = getExportRange();
+  const data = await collectExportData(range);
+  if(data.rows.length === 0){
+    await appAlert('No records found in that range.');
+    return;
+  }
+
+  const btn = document.getElementById('exportBtn');
+  const resultEl = document.getElementById('exportResult');
+  const originalLabel = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Preparing PDF…';
+  resultEl.className = 'export-result';
+  resultEl.innerHTML = '';
+
+  const ready = await ensureJsPDF();
+  if(!ready){
+    await appAlert("Couldn't load the PDF tool — check your internet connection and try again. It only needs to load once.");
+    btn.disabled = false;
+    btn.textContent = originalLabel;
+    return;
+  }
+
+  try{
+    const doc = buildPdf(range, data);
+    const filename = `milk-record_${range.start}_to_${range.end}.pdf`;
+
+    if(lastExportUrl){ URL.revokeObjectURL(lastExportUrl); lastExportUrl = null; }
+    const blob = doc.output('blob');
+    const url = URL.createObjectURL(blob);
+    lastExportUrl = url;
+
+    resultEl.className = 'export-result show';
+    resultEl.innerHTML = `
+      <div class="export-result-note">Your PDF is ready:</div>
+      <a class="export-download-link" href="${url}" download="${filename}" target="_blank" rel="noopener">Open / Save PDF</a>
+    `;
+
+    // Also try a direct download in the background — works on most setups,
+    // and if it doesn't, the link above always will.
+    try{
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }catch(e){ /* silent — the visible link above is the reliable fallback */ }
+
+  }catch(err){
+    console.error(err);
+    await appAlert('Something went wrong creating the PDF. Please try again.');
+  }
+
+  btn.disabled = false;
+  btn.textContent = originalLabel;
+});
+
+/* ---------- Backup & Restore ---------- */
+const BACKUP_VERSION = 1;
+
+async function gatherAllData(){
+  const out = {};
+  for(let i = 0; i < localStorage.length; i++){
+    const fullKey = localStorage.key(i);
+    if(fullKey && fullKey.startsWith(STORE_PREFIX)){
+      const shortKey = fullKey.slice(STORE_PREFIX.length);
+      if(shortKey === 'lastBackupAt') continue; // not part of the farm data itself
+      try{ out[shortKey] = JSON.parse(localStorage.getItem(fullKey)); }catch(e){ /* skip bad entry */ }
+    }
+  }
+  return out;
+}
+
+function formatBackupTimestamp(iso){
+  const d = new Date(iso);
+  return d.toLocaleString('en-GB', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'});
+}
+
+async function renderBackupLastInfo(){
+  const el = document.getElementById('backupLastInfo');
+  const last = await storeGet('lastBackupAt');
+  el.textContent = last ? `Last backup: ${formatBackupTimestamp(last)}` : 'No backup saved yet on this phone.';
+}
+
+let lastBackupBlobUrl = null;
+
+document.getElementById('backupBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('backupBtn');
+  const resultEl = document.getElementById('backupResult');
+  const originalLabel = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Preparing backup…';
+  resultEl.className = 'export-result';
+  resultEl.innerHTML = '';
+
+  try{
+    const data = await gatherAllData();
+    const payload = {
+      app: 'milk-record',
+      version: BACKUP_VERSION,
+      exportedAt: new Date().toISOString(),
+      data
+    };
+    const json = JSON.stringify(payload, null, 2);
+    const filename = `milk-record-backup_${todayStr()}.json`;
+
+    if(lastBackupBlobUrl){ URL.revokeObjectURL(lastBackupBlobUrl); lastBackupBlobUrl = null; }
+    const blob = new Blob([json], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    lastBackupBlobUrl = url;
+
+    resultEl.className = 'export-result show';
+    resultEl.innerHTML = `
+      <div class="export-result-note">Your backup is ready:</div>
+      <a class="export-download-link" href="${url}" download="${filename}" target="_blank" rel="noopener">Save backup file</a>
+    `;
+
+    try{
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+    }catch(e){ /* the visible link above is the reliable fallback */ }
+
+    const nowIso = new Date().toISOString();
+    await storeSet('lastBackupAt', nowIso);
+    await renderBackupLastInfo();
+    hideReminderBanner();
+  }catch(err){
+    console.error(err);
+    await appAlert('Something went wrong preparing the backup. Please try again.');
+  }
+
+  btn.disabled = false;
+  btn.textContent = originalLabel;
+});
+
+document.getElementById('restoreFileInput').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if(!file) return;
+
+  try{
+    const text = await file.text();
+    const payload = JSON.parse(text);
+    if(!payload || typeof payload !== 'object' || !payload.data || payload.app !== 'milk-record'){
+      await appAlert("That doesn't look like a Milk Record backup file.");
+      e.target.value = '';
+      return;
+    }
+
+    const dayCount = Object.keys(payload.data).filter(k => k.startsWith('day:')).length;
+    const cowCount = (payload.data.cows || []).length;
+    const when = payload.exportedAt ? formatBackupTimestamp(payload.exportedAt) : 'an unknown date';
+    const proceed = await appConfirm(
+      `This backup has ${cowCount} cow${cowCount===1?'':'s'} and ${dayCount} day${dayCount===1?'':'s'} of records, saved ${when}. Restoring will replace everything currently on this phone. Continue?`,
+      {confirmLabel:'Restore', danger:true}
+    );
+    if(!proceed){ e.target.value = ''; return; }
+
+    // Clear existing app data, then write the backup back in
+    const toRemove = [];
+    for(let i = 0; i < localStorage.length; i++){
+      const k = localStorage.key(i);
+      if(k && k.startsWith(STORE_PREFIX) && k !== STORE_PREFIX + 'lastBackupAt') toRemove.push(k);
+    }
+    toRemove.forEach(k => localStorage.removeItem(k));
+
+    Object.entries(payload.data).forEach(([shortKey, value]) => {
+      localStorage.setItem(STORE_PREFIX + shortKey, JSON.stringify(value));
+    });
+
+    await appAlert('Restore complete. The app will now reload with your restored records.');
+    location.reload();
+  }catch(err){
+    console.error(err);
+    await appAlert("Couldn't read that file — make sure it's a Milk Record backup (.json) file.");
+  }finally{
+    e.target.value = '';
+  }
+});
+
+function hideReminderBanner(){
+  document.getElementById('reminderBanner').classList.remove('show');
+}
+
+async function checkBackupReminder(){
+  const dates = (await storeGet('dates-index')) || [];
+  if(dates.length === 0) return; // nothing recorded yet — nothing to protect
+  const last = await storeGet('lastBackupAt');
+  const hoursSince = last ? (Date.now() - new Date(last).getTime()) / 36e5 : Infinity;
+  if(hoursSince >= 24){
+    document.getElementById('reminderBanner').classList.add('show');
+  }
+}
+
+document.getElementById('reminderBackupBtn').addEventListener('click', () => {
+  const body = document.getElementById('backupBody');
+  if(!body.classList.contains('open')){
+    body.classList.add('open');
+    document.getElementById('backupToggle').textContent = '− Backup & Restore';
+  }
+  renderBackupLastInfo();
+  document.getElementById('backupToggle').scrollIntoView({behavior:'smooth', block:'start'});
+});
+document.getElementById('reminderDismissBtn').addEventListener('click', hideReminderBanner);
+
+init().then(() => updateExportPreview());
+</script>
+</body>
+</html>
